@@ -41,3 +41,10 @@ Gen Writes Valid Robot File
     File Should Exist    ${OUT}
     ${content}=    Get File    ${OUT}
     Should Contain    ${content}    *** Test Cases ***
+
+Analyze Reports Error When LLM Returns Invalid JSON
+    Set Environment Variable    LOG_INSIGHT_FAKE_OUTPUT    this is not json
+    ${r}=    Run Cli    analyze    ${LOG}
+    Should Be Equal As Integers    ${r.rc}    2
+    Should Contain    ${r.stderr}    valid JSON
+    [Teardown]    Remove Environment Variable    LOG_INSIGHT_FAKE_OUTPUT
