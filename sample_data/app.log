@@ -1,0 +1,6 @@
+2026-12-01 09:00:01 INFO  service=auth  User login ok user_id=1001
+2026-12-01 09:00:05 INFO  service=order Order created order_id=5001
+2026-12-01 09:00:09 WARN  service=order Payment gateway latency 3200ms (threshold 2000ms)
+2026-12-01 09:00:12 ERROR service=payment Timeout calling gateway order_id=5001 retry=3
+2026-12-01 09:00:13 ERROR service=order Order 5001 rollback: payment failed
+2026-12-01 09:00:20 INFO  service=auth  User logout user_id=1001
