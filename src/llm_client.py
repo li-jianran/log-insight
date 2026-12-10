@@ -1,12 +1,16 @@
 """Thin wrapper around the LLM API. --mock lets you run everything offline."""
 import json
 import re
+import os
 
 MODEL = "claude-sonnet-5-5"
 
 
 def ask_llm(system: str, prompt: str) -> str:
-    import anthropic  # imported here so mock mode works without the package
+    fake = os.environ.get("LOG_INSIGHT_FAKE_OUTPUT")
+    if fake is not None:  # test hook: skip the real API call
+        return fake
+    import anthropic  
 
     client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
     msg = client.messages.create(
