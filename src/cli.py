@@ -31,6 +31,9 @@ def main(argv=None):
     except FileNotFoundError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
+    except json.JSONDecodeError:
+        print("error: LLM did not return valid JSON", file=sys.stderr)
+        return 2
     return 0
 
 
